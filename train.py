@@ -23,3 +23,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, mean_squared_error
 from sklearn.dummy import DummyClassifier, DummyRegressor
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
+
+TARGET = 'exam_score'
+METRIC = 'rmse'
