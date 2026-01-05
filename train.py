@@ -18,3 +18,8 @@ def unique(ids):
 def finite(values):
     if not np.isfinite(values).all():
         raise ValueError("Nonfinite result")
+from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import roc_auc_score, mean_squared_error
+from sklearn.dummy import DummyClassifier, DummyRegressor
+from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
