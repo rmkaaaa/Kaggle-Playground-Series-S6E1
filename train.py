@@ -26,3 +26,12 @@ from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 
 TARGET = 'exam_score'
 METRIC = 'rmse'
+
+
+def inputs():
+    train, test, sample = map(read, ["train", "test", "sample_submission"])
+    for frame in (train, test, sample):
+        unique(frame.id)
+    if not test.id.equals(sample.id) or train.id.isin(test.id).any():
+        raise ValueError("ID mismatch")
+    return train, test, sample
