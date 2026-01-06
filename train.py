@@ -35,3 +35,10 @@ def inputs():
     if not test.id.equals(sample.id) or train.id.isin(test.id).any():
         raise ValueError("ID mismatch")
     return train, test, sample
+
+
+def split_target(train, test):
+    y = train.pop(TARGET)
+    if y.isna().any() or not train.columns.equals(test.columns):
+        raise ValueError("Unexpected schema")
+    return train.drop(columns="id"), y, test.drop(columns="id")
