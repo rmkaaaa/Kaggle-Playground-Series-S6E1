@@ -42,3 +42,12 @@ def split_target(train, test):
     if y.isna().any() or not train.columns.equals(test.columns):
         raise ValueError("Unexpected schema")
     return train.drop(columns="id"), y, test.drop(columns="id")
+
+
+def encode(x, other):
+    x, other = x.copy(), other.copy()
+    for col in x.select_dtypes(include="object"):
+        levels = sorted(x[col].dropna().unique())
+        for frame in (x, other):
+            frame[col] = pd.Categorical(frame[col], categories=levels).codes
+    return x, other
