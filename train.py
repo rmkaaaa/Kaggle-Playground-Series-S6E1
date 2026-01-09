@@ -66,3 +66,9 @@ def reference():
 def tree():
     cls = DecisionTreeRegressor if METRIC == "rmse" else DecisionTreeClassifier
     return cls(max_depth=5, min_samples_leaf=25, random_state=SEED)
+
+
+def boost():
+    cls = HistGradientBoostingRegressor if METRIC == "rmse" else HistGradientBoostingClassifier
+    return cls(max_iter=155, max_leaf_nodes=31, l2_regularization=1, random_state=SEED,
+               early_stopping=False)
