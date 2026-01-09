@@ -55,3 +55,9 @@ def encode(x, other):
 
 def enrich(x):
     return x.assign(effort=x.study_hours*x.class_attendance/100, rest=x.sleep_hours*x.study_hours)
+
+
+def reference():
+    if METRIC == "rmse":
+        return DummyRegressor()
+    return DummyClassifier(strategy="prior")
