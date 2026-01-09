@@ -61,3 +61,8 @@ def reference():
     if METRIC == "rmse":
         return DummyRegressor()
     return DummyClassifier(strategy="prior")
+
+
+def tree():
+    cls = DecisionTreeRegressor if METRIC == "rmse" else DecisionTreeClassifier
+    return cls(max_depth=5, min_samples_leaf=25, random_state=SEED)
