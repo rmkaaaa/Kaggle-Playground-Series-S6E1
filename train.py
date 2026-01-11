@@ -72,3 +72,9 @@ def boost():
     cls = HistGradientBoostingRegressor if METRIC == "rmse" else HistGradientBoostingClassifier
     return cls(max_iter=155, max_leaf_nodes=31, l2_regularization=1, random_state=SEED,
                early_stopping=False)
+
+
+def shallow():
+    cls = HistGradientBoostingRegressor if METRIC == "rmse" else HistGradientBoostingClassifier
+    return cls(max_iter=220, max_leaf_nodes=12, learning_rate=.07, l2_regularization=6,
+               random_state=SEED, early_stopping=False)
