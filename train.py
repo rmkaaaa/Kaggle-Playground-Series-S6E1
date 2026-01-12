@@ -78,3 +78,5 @@ def shallow():
     cls = HistGradientBoostingRegressor if METRIC == "rmse" else HistGradientBoostingClassifier
     return cls(max_iter=220, max_leaf_nodes=12, learning_rate=.07, l2_regularization=6,
                random_state=SEED, early_stopping=False)
+
+MODELS = {"constant": reference, "tree": tree, "boost": boost, "extended": boost, "shallow": shallow}
