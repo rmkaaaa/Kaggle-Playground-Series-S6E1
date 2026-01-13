@@ -94,3 +94,10 @@ def predict(name, x, y, other):
 def score(y, p):
     finite(p)
     return np.sqrt(mean_squared_error(y, p)) if METRIC == "rmse" else roc_auc_score(y, p)
+
+
+def evaluate(x, y):
+    a, b, c, d = train_test_split(x, y, test_size=.2, random_state=SEED,
+                                  stratify=None if METRIC == "rmse" else y)
+    values = {name: score(d, predict(name, a, c, b)) for name in MODELS}
+    return pd.Series(values, name=METRIC)
