@@ -89,3 +89,8 @@ def predict(name, x, y, other):
     model = MODELS[name]()
     model.fit(x, y)
     return model.predict(other) if METRIC == "rmse" else model.predict_proba(other)[:, 1]
+
+
+def score(y, p):
+    finite(p)
+    return np.sqrt(mean_squared_error(y, p)) if METRIC == "rmse" else roc_auc_score(y, p)
