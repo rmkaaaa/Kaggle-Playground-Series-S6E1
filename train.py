@@ -106,3 +106,11 @@ def evaluate(x, y):
 def select(scores):
     finite(scores)
     return scores.idxmin() if METRIC == "rmse" else scores.idxmax()
+
+
+def export(sample, p):
+    finite(p)
+    sample[TARGET] = p
+    if sample[TARGET].isna().any():
+        raise ValueError("Incomplete predictions")
+    sample.to_csv("submission.csv", index=False)
