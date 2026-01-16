@@ -101,3 +101,8 @@ def evaluate(x, y):
                                   stratify=None if METRIC == "rmse" else y)
     values = {name: score(d, predict(name, a, c, b)) for name in MODELS}
     return pd.Series(values, name=METRIC)
+
+
+def select(scores):
+    finite(scores)
+    return scores.idxmin() if METRIC == "rmse" else scores.idxmax()
