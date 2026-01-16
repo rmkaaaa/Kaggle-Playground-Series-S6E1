@@ -114,3 +114,11 @@ def export(sample, p):
     if sample[TARGET].isna().any():
         raise ValueError("Incomplete predictions")
     sample.to_csv("submission.csv", index=False)
+
+
+def main():
+    train, test, sample = inputs()
+    x, y, other = split_target(train, test)
+    scores = evaluate(x, y)
+    scores.to_csv("scores.csv")
+    export(sample, predict(select(scores), x, y, other).clip(0, 100))
