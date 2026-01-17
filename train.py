@@ -122,3 +122,7 @@ def main():
     scores = evaluate(x, y)
     scores.to_csv("scores.csv")
     export(sample, predict(select(scores), x, y, other).clip(0, 100))
+
+
+if __name__ == "__main__":
+    main()
