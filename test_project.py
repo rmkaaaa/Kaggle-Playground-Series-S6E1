@@ -1,0 +1,14 @@
+import unittest
+import pandas as pd
+import numpy as np
+import train as t
+
+s = pd.read_csv("scores.csv", index_col=0)
+out = pd.read_csv("submission.csv")
+template = t.read("sample_submission")
+x = t.read("train")
+
+
+class Checks(unittest.TestCase):
+    def test_results(self):
+        self.assertTrue(s.index.is_unique and not s.empty)
