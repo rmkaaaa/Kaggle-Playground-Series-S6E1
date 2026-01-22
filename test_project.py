@@ -28,3 +28,6 @@ class Checks(unittest.TestCase):
     def test_infinite_values(self):
         with self.assertRaises(ValueError):
             t.finite(np.array([np.inf]))
+
+    def test_template_columns(self):
+        self.assertTrue(list(out)==list(template))
