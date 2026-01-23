@@ -37,3 +37,6 @@ class Checks(unittest.TestCase):
 
     def test_complete_predictions(self):
         self.assertTrue(not out.isna().any().any())
+
+    def test_finite_scores(self):
+        self.assertTrue(np.isfinite(s.values).all())
