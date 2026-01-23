@@ -34,3 +34,6 @@ class Checks(unittest.TestCase):
 
     def test_prediction_order(self):
         self.assertTrue(out.iloc[:,0].equals(template.iloc[:,0]))
+
+    def test_complete_predictions(self):
+        self.assertTrue(not out.isna().any().any())
