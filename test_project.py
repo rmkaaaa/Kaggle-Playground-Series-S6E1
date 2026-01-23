@@ -31,3 +31,6 @@ class Checks(unittest.TestCase):
 
     def test_template_columns(self):
         self.assertTrue(list(out)==list(template))
+
+    def test_prediction_order(self):
+        self.assertTrue(out.iloc[:,0].equals(template.iloc[:,0]))
