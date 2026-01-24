@@ -40,3 +40,6 @@ class Checks(unittest.TestCase):
 
     def test_finite_scores(self):
         self.assertTrue(np.isfinite(s.values).all())
+
+    def test_separate_ids(self):
+        self.assertTrue(not x.iloc[:,0].isin(out.iloc[:,0]).any())
