@@ -43,3 +43,6 @@ class Checks(unittest.TestCase):
 
     def test_separate_ids(self):
         self.assertTrue(not x.iloc[:,0].isin(out.iloc[:,0]).any())
+
+    def test_five_benchmarks(self):
+        self.assertTrue(len(s)==5)
