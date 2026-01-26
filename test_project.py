@@ -50,3 +50,7 @@ class Checks(unittest.TestCase):
     def test_selection(self):
         expected = s.iloc[:,0].sort_values(ascending=t.METRIC=="rmse").index[0]
         self.assertEqual(t.select(s.iloc[:,0]), expected)
+
+    def test_bounds(self):
+        y = x[t.TARGET] if t.METRIC=="rmse" else pd.Series([0,1])
+        self.assertTrue(out[t.TARGET].between(0, 100).all())
