@@ -46,3 +46,7 @@ class Checks(unittest.TestCase):
 
     def test_five_benchmarks(self):
         self.assertTrue(len(s)==5)
+
+    def test_selection(self):
+        expected = s.iloc[:,0].sort_values(ascending=t.METRIC=="rmse").index[0]
+        self.assertEqual(t.select(s.iloc[:,0]), expected)
