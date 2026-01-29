@@ -54,3 +54,8 @@ class Checks(unittest.TestCase):
     def test_bounds(self):
         y = x[t.TARGET] if t.METRIC=="rmse" else pd.Series([0,1])
         self.assertTrue(out[t.TARGET].between(0, 100).all())
+
+    def test_features(self):
+        a, _, b = t.split_target(*t.inputs()[:2])
+        self.assertFalse({"id", t.TARGET}.intersection(a.columns))
+        self.assertTrue(t.enrich(a).columns.equals(t.enrich(b).columns))
