@@ -20,4 +20,8 @@ Compare study and attendance interactions against the original student features.
 | extended | 8.799181 |
 | shallow | 8.809933 |
 
+## Selection
+
+Selected **boost** by rmse. Boosting reduced RMSE from 10.785 for a depth-five tree to 8.789. Study-hour interactions slightly increased error.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2026 study schedule.
